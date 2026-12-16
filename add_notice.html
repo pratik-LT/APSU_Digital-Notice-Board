@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add New Notice | APSU</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="add-notice-page">
+
+    <main class="add-notice-container">
+
+        <header class="add-notice-header">
+            <div>
+                <span class="add-notice-label">APSU DIGITAL NOTICE BOARD</span>
+                <h1>Add New Notice</h1>
+                <p>Computer Science Department | APSU Rewa</p>
+            </div>
+
+            <a href="{{ url_for('admin') }}" class="back-dashboard-btn">
+                ← Back to Dashboard
+            </a>
+        </header>
+
+        <section class="add-notice-card">
+
+            <div class="add-notice-title">
+                <div class="add-notice-icon">📢</div>
+                <div>
+                    <h2>Publish Department Notice</h2>
+                    <p>Fill in the details below to publish an announcement.</p>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('add_notice') }}">
+
+                <div class="add-form-group">
+                    <label for="title">Notice Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="Enter notice title"
+                        required>
+                </div>
+
+                <div class="add-form-group">
+                    <label for="category">Notice Category</label>
+
+                    <select id="category" name="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Academic">Academic</option>
+                        <option value="Examination">Examination</option>
+                        <option value="Event">Event</option>
+                        <option value="Student">Student</option>
+                    </select>
+                </div>
+
+                <div class="add-form-group">
+                    <label for="description">Notice Description</label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="7"
+                        placeholder="Write complete notice details..."
+                        required></textarea>
+                </div>
+
+                <div class="add-form-group">
+                    <label for="notice_date">Notice Date</label>
+
+                    <input
+                        type="date"
+                        id="notice_date"
+                        name="notice_date"
+                        required>
+                </div>
+
+                <div class="add-form-actions">
+                    <button type="submit" class="publish-notice-btn">
+                        Publish Notice →
+                    </button>
+
+                    <a href="{{ url_for('admin') }}"
+                       class="cancel-notice-btn">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="add-notice-footer">
+            © 2026 APSU Rewa | Department of Computer Science
+        </footer>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | APSU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-brand">
+            <h2>APSU</h2>
+            <p>Computer Science</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('admin') }}" class="active">Dashboard</a>
+            <a href="{{ url_for('home') }}">View Website</a>
+
+            {% if session.get('admin_role') == 'super_admin' %}
+            <a href="{{ url_for('super_admin') }}">Super Admin Panel</a>
+            {% endif %}
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Logged in as</p>
+            <strong>{{ session.get('admin_username') }}</strong>
+            <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Computer Science Department | APSU Rewa</p>
+            </div>
+            <span class="admin-role">
+                {{ session.get('admin_role', 'admin')|replace('_', ' ')|title }}
+            </span>
+        </header>
+
+        <section class="dashboard-welcome">
+            <h2>Welcome, {{ session.get('admin_username') }}!</h2>
+            <p>Manage your department notices from one place.</p>
+            <a href="{{ url_for('add_notice') }}" class="view-site-btn">
+                + Add New Notice
+            </a>
+        </section>
+
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">📢</div>
+                <p>Total Notices</p>
+                <h2>{{ notices|length }}</h2>
+                <span>Published notices</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🏛️</div>
+                <p>Department</p>
+                <h2>CS</h2>
+                <span>APSU Rewa</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👤</div>
+                <p>Account Type</p>
+                <h2>{{ session.get('admin_role', 'admin')|replace('_', ' ')|title }}</h2>
+                <span>Active account</span>
+            </div>
+
+        </section>
+
+        <section class="dashboard-notices">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Published Notices</h2>
+                    <p>Manage all department announcements</p>
+                </div>
+                <a href="{{ url_for('home') }}" class="view-site-btn">
+                    View Website ↗
+                </a>
+            </div>
+
+            <div class="notice-grid">
+
+                {% for notice in notices %}
+
+                <article class="notice-card">
+
+                    <span class="category">{{ notice.category }}</span>
+
+                    <h3>{{ notice.title }}</h3>
+
+                    <p>{{ notice.description }}</p>
+
+                    <div class="notice-footer">
+                        <small>📅 {{ notice.notice_date }}</small>
+                        <span>Published</span>
+                    </div>
+
+                    <div style="display:flex; gap:10px; margin-top:15px; flex-wrap:wrap;">
+
+                        <a href="{{ url_for('edit_notice', notice_id=notice.id) }}"
+                           class="view-site-btn">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{{ url_for('delete_notice', notice_id=notice.id) }}"
+                              onsubmit="return confirm('Are you sure you want to delete this notice?');">
+
+                            <button type="submit"
+                                    style="background:#dc3545; color:white;">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </article>
+
+                {% else %}
+
+                <div class="empty-notices">
+                    <h3>No Notices Available</h3>
+                    <p>Click Add New Notice to publish your first announcement.</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 APSU Rewa | Department of Computer Science
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

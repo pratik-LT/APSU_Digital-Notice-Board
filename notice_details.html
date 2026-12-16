@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ notice.title }} | APSU</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="notice-details-page">
+
+    <header class="notice-details-header">
+        <div>
+            <h2>APSU | DIGITAL NOTICE BOARD</h2>
+            <p>Department of Computer Science</p>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="notice-back-btn">
+            ← Back to Home
+        </a>
+    </header>
+
+    <main class="notice-details-container">
+
+        <article class="notice-details-card">
+
+            <span class="notice-details-category">
+                {{ notice.category }}
+            </span>
+
+            <h1>{{ notice.title }}</h1>
+
+            <div class="notice-details-meta">
+                <span>📅 {{ notice.notice_date }}</span>
+                <span>Official Department Notice</span>
+            </div>
+
+            <hr>
+
+            <div class="notice-details-description">{{ notice.description }}</div>
+
+            <div class="notice-details-signature">
+                <strong>Department of Computer Science</strong>
+                <p>Awadhesh Pratap Singh University, Rewa (M.P.)</p>
+            </div>
+
+        </article>
+
+    </main>
+
+</body>
+</html>

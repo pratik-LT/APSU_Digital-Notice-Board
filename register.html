@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registration | APSU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="auth-container">
+    <h1>Register Admin</h1>
+    <p>Authorized Registration Only</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <input type="text" name="username"
+               placeholder="Create Username" required>
+
+<input type="email"
+       name="email"
+       placeholder="Enter Email Address"
+       required>
+
+        <input type="password" name="password"
+               placeholder="Create Password (Minimum 8 Characters)"
+               minlength="8" required>
+
+        <input type="password" name="registration_code"
+               placeholder="Admin Registration Code" required>
+
+        <button type="submit">Register Admin</button>
+    </form>
+
+    <p>Already Registered?
+        <a href="{{ url_for('login') }}">Login Here</a>
+    </p>
+
+</div>
+
+</body>
+</html>

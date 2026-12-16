@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Notice | APSU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="edit-notice-page">
+
+    <main class="edit-notice-container">
+
+        <header class="edit-notice-header">
+            <div>
+                <h1>Edit Notice</h1>
+                <p>Computer Science Department | APSU Rewa</p>
+            </div>
+
+            <a href="{{ url_for('admin') }}" class="edit-back-btn">
+                ← Back to Dashboard
+            </a>
+        </header>
+
+        <section class="edit-notice-card">
+
+            <div class="edit-notice-heading">
+                <div class="edit-notice-icon">✎</div>
+                <h2>Update Department Notice</h2>
+                <p>Make changes to the existing department notice.</p>
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('edit_notice', notice_id=notice.id) }}">
+
+                <div class="edit-form-group">
+                    <label>Notice Title</label>
+                    <input type="text" name="title"
+                           value="{{ notice.title }}" required>
+                </div>
+
+                <div class="edit-form-group">
+                    <label>Category</label>
+                    <select name="category" required>
+                        <option value="Academic" {% if notice.category == 'Academic' %}selected{% endif %}>Academic</option>
+                        <option value="Examination" {% if notice.category == 'Examination' %}selected{% endif %}>Examination</option>
+                        <option value="Event" {% if notice.category == 'Event' %}selected{% endif %}>Event</option>
+                        <option value="Student" {% if notice.category == 'Student' %}selected{% endif %}>Student</option>
+                    </select>
+                </div>
+
+                <div class="edit-form-group">
+                    <label>Notice Description</label>
+                    <textarea name="description" rows="6" required>{{ notice.description }}</textarea>
+                </div>
+
+                <div class="edit-form-group">
+                    <label>Notice Date</label>
+                    <input type="date" name="notice_date"
+                           value="{{ notice.notice_date }}" required>
+                </div>
+
+                <div class="edit-form-actions">
+                    <button type="submit" class="edit-update-btn">
+                        Update Notice
+                    </button>
+
+                    <a href="{{ url_for('admin') }}" class="edit-cancel-btn">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+        </section>
+
+        <footer class="edit-notice-footer">
+            Computer Science Department | APSU Rewa
+        </footer>
+
+    </main>
+
+</body>
+</html>

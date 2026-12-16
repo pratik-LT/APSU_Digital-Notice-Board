@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Super Admin Dashboard | APSU</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="super-admin-page">
+
+<div class="sa-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sa-sidebar">
+
+        <div class="sa-brand">
+            <div class="sa-logo">APSU</div>
+            <div>
+                <h2>APSU Notice Board</h2>
+                <span>Management Panel</span>
+            </div>
+        </div>
+
+        <div class="sa-profile">
+            <div class="sa-avatar">SA</div>
+            <div>
+                <h3>{{ session.get('admin_username') }}</h3>
+                <span>Super Administrator</span>
+            </div>
+        </div>
+
+        <nav class="sa-navigation">
+            <a href="#dashboard" class="active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#pending">
+                <span>◷</span> Pending Requests
+            </a>
+
+            <a href="#approved">
+                <span>✓</span> Approved Admins
+            </a>
+
+            <a href="{{ url_for('admin') }}">
+                <span>▣</span> Notice Admin Panel
+            </a>
+        </nav>
+
+        <div class="sa-sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="sa-logout">
+                ↪ Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="sa-main" id="dashboard">
+
+        <!-- TOP HEADER -->
+        <header class="sa-topbar">
+            <div>
+                <h1>Super Admin Dashboard</h1>
+                <p>Manage administrators and control access.</p>
+            </div>
+
+            <div class="sa-top-user">
+                <div class="sa-avatar small">SA</div>
+                <span>{{ session.get('admin_username') }}</span>
+            </div>
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="sa-welcome">
+            <div>
+                <span class="sa-welcome-label">ADMINISTRATION PANEL</span>
+                <h2>Welcome Back, {{ session.get('admin_username') }}!</h2>
+                <p>
+                    Manage administrator requests and maintain
+                    your department notice board.
+                </p>
+            </div>
+
+            <div class="sa-welcome-icon">⚙</div>
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="sa-stats">
+
+            <div class="sa-stat-card">
+                <div class="sa-stat-icon blue">♙</div>
+                <div>
+                    <p>Pending Requests</p>
+                    <h2>{{ pending_admins|length }}</h2>
+                </div>
+            </div>
+
+            <div class="sa-stat-card">
+                <div class="sa-stat-icon green">✓</div>
+                <div>
+                    <p>Approved Admins</p>
+                    <h2>{{ approved_admins|length }}</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- PENDING REQUESTS -->
+        <section class="sa-section" id="pending">
+
+            <div class="sa-section-heading">
+                <div>
+                    <h2>Pending Admin Requests</h2>
+                    <p>Review and manage new administrator applications.</p>
+                </div>
+
+                <span class="sa-count pending-count">
+                    {{ pending_admins|length }} Pending
+                </span>
+            </div>
+
+
+            {% if pending_admins %}
+
+            <div class="sa-admin-grid">
+
+                {% for admin in pending_admins %}
+
+                <div class="sa-admin-card">
+
+                    <div class="sa-card-top">
+                        <div class="sa-admin-avatar">
+                            {{ admin.username[0]|upper }}
+                        </div>
+
+                        <span class="sa-status pending-status">
+                            Pending
+                        </span>
+                    </div>
+
+                    <h3>{{ admin.username }}</h3>
+
+                    <p class="sa-email">
+                        {{ admin.email or 'Email not provided' }}
+                    </p>
+
+                    <div class="sa-card-actions">
+
+                        <form method="POST"
+                              action="{{ url_for('approve_admin', admin_id=admin.id) }}">
+
+                            <button type="submit" class="sa-btn approve-btn">
+                                ✓ Approve
+                            </button>
+
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for('reject_admin', admin_id=admin.id) }}"
+                              onsubmit="return confirm('Are you sure you want to reject this request?');">
+
+                            <button type="submit" class="sa-btn reject-btn">
+                                ✕ Reject
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="sa-empty">
+                <div class="sa-empty-icon">✓</div>
+                <h3>No Pending Requests</h3>
+                <p>There are currently no administrator requests to review.</p>
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- APPROVED ADMINS -->
+        <section class="sa-section" id="approved">
+
+            <div class="sa-section-heading">
+                <div>
+                    <h2>Approved Administrators</h2>
+                    <p>Manage administrators who have access to the system.</p>
+                </div>
+
+                <span class="sa-count approved-count">
+                    {{ approved_admins|length }} Active
+                </span>
+            </div>
+
+
+            {% if approved_admins %}
+
+            <div class="sa-admin-grid">
+
+                {% for admin in approved_admins %}
+
+                <div class="sa-admin-card approved-card">
+
+                    <div class="sa-card-top">
+
+                        <div class="sa-admin-avatar green-avatar">
+                            {{ admin.username[0]|upper }}
+                        </div>
+
+                        <span class="sa-status approved-status">
+                            Approved
+                        </span>
+
+                    </div>
+
+                    <h3>{{ admin.username }}</h3>
+
+                    <p class="sa-email">
+                        {{ admin.email or 'Email not provided' }}
+                    </p>
+
+                    <div class="sa-card-actions single-action">
+
+                        <form method="POST"
+                              action="{{ url_for('remove_admin', admin_id=admin.id) }}"
+                              onsubmit="return confirm('Are you sure you want to remove this administrator?');">
+
+                            <button type="submit" class="sa-btn remove-btn">
+                                Remove Administrator
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="sa-empty">
+                <div class="sa-empty-icon">♙</div>
+                <h3>No Approved Administrators</h3>
+                <p>Approved administrator accounts will appear here.</p>
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="sa-footer">
+            <p>
+                © 2026 Department of Computer Science |
+                Awadhesh Pratap Singh University, Rewa (M.P.)
+            </p>
+            <span>Digital Notice Board Management System</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
